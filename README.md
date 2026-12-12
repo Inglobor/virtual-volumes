@@ -1,4 +1,5 @@
 # Virtual Volumes
+
 Umbrella repository for Virtual Volumes suite (runtime, plugins, auxilliary repositories)
 
 ## What is Virtual Volumes
@@ -24,6 +25,36 @@ Such a volume could then be used like this:
 
 That's it in a nutshell. It's just somewhat more complicated in real world to make sure _performance is reasonable_.
 
+Disclaimer: no guarantees provided, use at your own risk.
+
+## Development status and roadmap
+
+TL;DR; VV is stable enough for production usage but not mature.
+
+### Current status
+
+First things first: VV is a pet project. I have a day job and other life, and don't pour _infinite time and resources_ into VV. That said VV current feature set is production-useable if the feature set meets the need. It's _rough around the edges_, or _not mature enough_ if you will. Code is dirty, some things are largely unoptimized, error handling and logging is sub-optimal at times etc.
+
+### Future work
+
+The bulk of curently intended "progressive" feature work goes towards _more layer types_ (likes of _S3_, _git_, or _lore_). This is going to include conversion of current layer architecture into plugin-based.
+
+The "other half" includes optimizations & cleanup all across the board. And fixing stuff.
+
+## How to use
+
+TODO: Docs
+
+## Dependencies & honorable mentions
+
+VV runtime itself depends just on .NET framework. However, platform-specific mount adapters depend on adapter-specific middlewares:
+- [WinFSP](https://github.com/winfsp/winfsp)
+- [FUSE](https://github.com/libfuse/libfuse)
+- [MacFuse](https://github.com/macfuse)
+
+Other dependencies:
+- Perforce layers are levaraging P4 API by [Perforce](https://www.perforce.com/)
+
 ## Repositories
 
 | Component | Repository | License | Description |
@@ -31,3 +62,7 @@ That's it in a nutshell. It's just somewhat more complicated in real world to ma
 | **Core VV runtime** | [Inglobor/virtual-volumes-core](https://github.com/Inglobor/virtual-volumes-core) | GPL-3.0 | Management and volume content runtime, and layer implementations |
 | **WinFSP adapter** | [Inglobor/virtual-volumes-WinFSP](https://github.com/Inglobor/virtual-volumes-WinFSP) | Apache 2.0 | Windows mount adapter leveraging WinFSP |
 | **FUSE adapter** | [Inglobor/virtual-volumes-FUSE](https://github.com/Inglobor/virtual-volumes-FUSE) | Apache 2.0 | Linux & Mac mount adapter leveraging FUSE/MacFUSE |
+
+## Origins
+
+TODO
